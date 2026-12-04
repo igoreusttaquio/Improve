@@ -142,4 +142,4 @@ Decisões tomadas durante a implementação que o `PLANO.md` não cobria ou que 
 
 ## Ícone "Seleção nítida"
 
-- **Ícone novo** fornecido pelo usuário: realce limão, uma linha de texto e alças de seleção grossas o bastante para 16 px. Os SVGs foram para `design/icons/` (inclusive `improve-app-icon-small.svg` e `improve-glyph-template.svg`) e `tools/gen-icons` gera de novo os PNG, o `.ico`, o `.icns` e os glifos da bandeja; até 32 px ele usa a versão small. A landing page usa a versão small como favicon. O macOS continua usando o glifo `mono` como template image (o sistema só usa o canal alfa).
+- **Ícone novo** fornecido pelo usuário: realce limão, uma linha de texto e alças de seleção grossas o bastante para 16 px. O pacote original está em `design/icons/pacote/`; os SVGs foram para `design/icons/` (inclusive `improve-app-icon-small.svg` e `improve-glyph-template.svg`) e `tools/gen-icons` gera de novo os PNG, o `.ico`, o `.icns` e os glifos da bandeja; até 32 px ele usa a versão small. A landing page usa a versão small como favicon. O macOS continua usando o glifo `mono` como template image (o sistema só usa o canal alfa).
