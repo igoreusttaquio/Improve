@@ -16,9 +16,11 @@ var assets = Path.Combine(root, "src", "Improve.App", "Assets");
 var appDir = Path.Combine(assets, "AppIcon");
 Directory.CreateDirectory(appDir);
 var app = Path.Combine(iconsDir, "improve-app-icon.svg");
+// Até 32 px usa a versão small (sem a linha interna e com alças mais grossas), que continua legível.
+var appSmall = Path.Combine(iconsDir, "improve-app-icon-small.svg");
 int[] pngSizes = [16, 24, 32, 48, 64, 128, 256, 512, 1024];
 int[] icoSizes = [16, 24, 32, 48, 64, 128, 256];
-var pngs = pngSizes.ToDictionary(s => s, s => Render(app, s));
+var pngs = pngSizes.ToDictionary(s => s, s => Render(s <= 32 ? appSmall : app, s));
 foreach (var (size, png) in pngs)
     File.WriteAllBytes(Path.Combine(appDir, $"improve-{size}.png"), png);
 File.WriteAllBytes(Path.Combine(appDir, "improve.ico"), Ico([.. icoSizes.Select(s => (s, pngs[s]))]));

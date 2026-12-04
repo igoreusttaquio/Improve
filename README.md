@@ -14,6 +14,25 @@ Aplique prompts de IA ao texto selecionado em qualquer aplicativo, com um atalho
 </p>
 
 <p align="center">
+  <a href="https://github.com/igoreusttaquio/Improve/releases/latest"><img src="https://img.shields.io/github/v/release/igoreusttaquio/Improve?label=release&color=C6F432&labelColor=16141F" alt="Última versão"></a>
+  <a href="https://github.com/igoreusttaquio/Improve/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/igoreusttaquio/Improve/ci.yml?branch=master&label=CI&labelColor=16141F" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-C6F432?labelColor=16141F" alt="Licença MIT"></a>
+  <img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-1F1D2B" alt="Windows, macOS e Linux">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
+  <img src="https://img.shields.io/badge/C%23-latest-239120?logo=csharp&logoColor=white" alt="C#">
+  <img src="https://img.shields.io/badge/Avalonia-12-8B44AC?logo=avaloniaui&logoColor=white" alt="Avalonia 12">
+  <img src="https://img.shields.io/badge/CommunityToolkit.Mvvm-MVVM-0078D4" alt="CommunityToolkit.Mvvm">
+  <img src="https://img.shields.io/badge/AvaloniaEdit-TextMate-1F1D2B" alt="AvaloniaEdit + TextMate">
+  <img src="https://img.shields.io/badge/SharpHook-atalho%20global-1F1D2B" alt="SharpHook">
+  <img src="https://img.shields.io/badge/xUnit-v3-5E5C6B?logo=xunit" alt="xUnit v3">
+  <img src="https://img.shields.io/badge/Lucide-%C3%ADcones-F56565?logo=lucide&logoColor=white" alt="Lucide">
+  <img src="https://img.shields.io/badge/GitHub%20Actions-release-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions">
+</p>
+
+<p align="center">
   <img src="docs/assets/screenshots/02-sugestao.png" width="820" alt="Resultado sugerido ao lado do texto selecionado">
 </p>
 
