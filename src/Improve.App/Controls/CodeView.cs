@@ -152,8 +152,8 @@ public sealed class CodeView : UserControl
         _textMate.SetTheme(new RegistryOptions(ThemeFor(ActualThemeVariant)).GetDefaultTheme());
         // O tema TextMate traz fundo e seleção próprios; usamos os da marca.
         _editor.Background = Brushes.Transparent;
-        _editor.Foreground = this.TryFindResource("InkBrush", ActualThemeVariant, out var ink) ? ink as IBrush : null;
-        _editor.TextArea.SelectionBrush = this.TryFindResource("AccentSoftBrush", ActualThemeVariant, out var soft) ? soft as IBrush : null;
+        _editor.Foreground = this.TryFindResource("TextBrush", ActualThemeVariant, out var ink) ? ink as IBrush : null;
+        _editor.TextArea.SelectionBrush = this.TryFindResource("SuccessBgBrush", ActualThemeVariant, out var soft) ? soft as IBrush : null;
     }
 
     private void ApplyFont()

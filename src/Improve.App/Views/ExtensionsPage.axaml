@@ -78,7 +78,7 @@
                 <Border Classes="card clickable" Classes.dragging="{Binding IsDragging}" Padding="8,12,16,12" Cursor="Hand" Tapped="OnCardTapped">
                   <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="12">
                     <Button Classes="ghost icon" Width="24" Cursor="SizeNorthSouth" KeyDown="OnGripKeyDown" ToolTip.Tip="Alt+↑/↓">
-                      <c:LucideIcon Icon="grip-vertical" Foreground="{DynamicResource InkMutedBrush}" />
+                      <c:LucideIcon Icon="grip-vertical" Foreground="{DynamicResource TextSecondaryBrush}" />
                     </Button>
                     <Border Grid.Column="1" Classes="tile">
                       <c:LucideIcon Icon="{Binding Icon}" />

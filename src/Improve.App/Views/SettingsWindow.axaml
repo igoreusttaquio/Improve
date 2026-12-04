@@ -10,8 +10,8 @@
         Icon="/Assets/AppIcon/improve-256.png"
         Width="920" Height="680" MinWidth="760" MinHeight="520"
         WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource Surface100Brush}"
-        Foreground="{DynamicResource InkBrush}"
+        Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource TextBrush}"
         FontFamily="{DynamicResource FontSans}"
         FontSize="14">
 

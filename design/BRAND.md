@@ -16,14 +16,16 @@ Português claro, verbos no imperativo e rótulos curtos: "Aplicar", "Copiar", "
 
 ## Cor
 
-O sistema é neutro com **um acento: verde-limão `accent` (#C5F03C)**. O tema escuro é o padrão; o claro segue o sistema operacional.
+Paleta **Limão**: neutros frios com **um acento, o verde-limão `brand-lime` (#C6F432)**. O tema segue o sistema operacional.
 
-- `accent` é **só preenchimento** (botão primário, linha selecionada do popup, interruptor ligado), sempre com `on-accent` por cima. No tema claro ele tem contraste baixo com o fundo, por isso nunca é usado como texto ou ícone solto.
-- Quando o acento precisa ser texto ou ícone sobre uma superfície, use `accent-ink` (oliva escuro no claro, limão claro no escuro).
-- `accent-soft` é o realce de seleção e o fundo de chips e tiles; o texto por cima é `ink`.
-- Superfícies em camadas: `surface-100` (janela) < `surface-200` (cartões, campos) < `surface-300` (hover). Superfícies flutuantes usam `surface-glass` sobre o blur do sistema e `shadow-popup`, a única sombra do sistema.
-- Bordas: `border-subtle` para divisórias; `border-strong` para contornos de controle.
-- Estados (`success`, `warning`, `danger`) aparecem só em texto e ícones pequenos, nunca como grandes áreas.
+- `brand-lime` é a cor de ação: botão primário, item selecionado, interruptor ligado e anel de foco. No tema claro ele é **só fundo**, sempre com `on-brand-lime` (#16141F) por cima. Nunca é texto ou ícone fino no claro.
+- Quando o acento precisa ser texto ou ícone, use `accent-text` (#4D7C0F no claro, o próprio limão no escuro).
+- `success-bg` é o realce de seleção de texto e o fundo de chips e badges ativos. O texto por cima fica em `text` ou `success-text`.
+- Superfícies: `background` (janela) < `surface` (cartões, campos, popup) < `surface-hover` (hover, trilhos). `surface-alt` é o painel de destaque escuro, com contorno `surface-alt-border` no escuro.
+- Botão secundário: `button-secondary-bg` e `button-secondary-border` (surface com border no claro, branco 10% no escuro).
+- Bordas: `border` para divisórias (decorativa); `border-strong` para contornos de controle (3:1).
+- Estados: `success-text`, `warning` e `danger` em texto e ícones, com `success-bg`, `warning-bg` e `danger-bg` como fundos.
+- Sombra: só `shadow-popup`, suave no claro. No escuro não há sombra: as superfícies se separam pela cor.
 - Todo texto tem contraste de pelo menos 4,5:1 nos dois temas.
 
 ## Tipografia
@@ -34,7 +36,7 @@ O sistema é neutro com **um acento: verde-limão `accent` (#C5F03C)**. O tema e
 
 - Ícones da interface e das extensões: **Lucide**, 16px (18px nos tiles), stroke 1.75, cor herdada do texto. O usuário escolhe o ícone de cada extensão por um seletor com busca entre os nomes do Lucide. Guarde o nome (`wand-sparkles`) no JSON da extensão, não o SVG.
 - No Avalonia, renderize o Lucide como `PathIcon`/`Geometry` a partir dos paths SVG oficiais (stroke, não fill: use `Path` com `Stroke`, `StrokeThickness=1.75`, `StrokeLineCap=Round`, `StrokeJoin=Round` em uma `Viewbox` 24×24).
-- Ícone do app e glifos da bandeja: pasta `design/icons/`. A marca é um trecho de texto selecionado (realce limão com as duas alças de seleção) com uma faísca vazada no centro: texto selecionado, melhorado pela IA. Não redesenhe a marca: use os SVGs.
+- Ícone do app e glifos da bandeja: pasta `design/icons/`. A marca é um trecho de texto selecionado (realce limão com as duas alças de seleção) e uma linha de texto no centro ("Seleção nítida"). Até 32 px use `improve-app-icon-small.svg`, sem a linha e com alças mais grossas. Não redesenhe a marca: use os SVGs.
 
 ## Espaço e forma
 
@@ -51,6 +53,6 @@ A referência visual exata está em `design/referencia-visual.png` e `design/ref
 
 ## Mapeamento para Avalonia
 
-- Cada token de cor vira `SolidColorBrush` com a mesma chave (`surface-100` → `Surface100Brush`) em dois `ResourceDictionary` dentro de `ThemeDictionaries` (`Dark`, `Light`), seguindo `RequestedThemeVariant = Default`.
+- Cada token de cor vira `SolidColorBrush` com a mesma chave (`surface-hover` → `SurfaceHoverBrush`) em dois `ResourceDictionary` dentro de `ThemeDictionaries` (`Dark`, `Light`), seguindo `RequestedThemeVariant = Default`.
 - Espaços e raios viram `Thickness`/`CornerRadius` em recursos globais; estilos de texto viram `Style Selector="TextBlock.label"` etc.
-- Janelas flutuantes: `SystemDecorations="None"`, `Topmost="True"`, `ShowInTaskbar="False"`, `Background="Transparent"`, `TransparencyLevelHint="AcrylicBlur, Blur, Transparent"`, com um `Border` interno levando `surface-glass`, `radius-popup` e `shadow-popup` (`BoxShadow`).
+- Janelas flutuantes: `SystemDecorations="None"`, `Topmost="True"`, `ShowInTaskbar="False"`, `Background="Transparent"`, `TransparencyLevelHint="AcrylicBlur, Blur, Transparent"`, com um `Border` interno levando `surface`, `radius-popup` e `shadow-popup` (`BoxShadow`).

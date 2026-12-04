@@ -57,7 +57,7 @@
       <ContentControl.ContentTemplate>
         <DataTemplate x:DataType="vm:ProviderEditorViewModel">
           <DockPanel>
-            <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="32,12">
+            <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="32,12">
               <Grid ColumnDefinitions="Auto,*,Auto">
                 <Button Classes="danger" IsVisible="{Binding !IsNew}" Command="{Binding RemoveCommand}">
                   <StackPanel Classes="button-content">
@@ -125,7 +125,7 @@
                     <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
                                 IsVisible="{Binding TestMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                       <Panel>
-                        <c:LucideIcon Icon="circle-check" Foreground="{DynamicResource SuccessBrush}" IsVisible="{Binding TestOk}" />
+                        <c:LucideIcon Icon="circle-check" Foreground="{DynamicResource SuccessTextBrush}" IsVisible="{Binding TestOk}" />
                         <c:LucideIcon Icon="circle-x" Foreground="{DynamicResource DangerBrush}" IsVisible="{Binding !TestOk}" />
                       </Panel>
                       <TextBlock Classes="caption danger" Classes.success="{Binding TestOk}" Text="{Binding TestMessage}" TextWrapping="Wrap" MaxWidth="380" />

@@ -52,7 +52,7 @@ Use **Avalonia 12** e a documentação atual (https://docs.avaloniaui.net). Muit
 - `icons/`: `improve-app-icon.svg` (ícone do app), `improve-glyph-mono.svg` e `improve-glyph-light.svg` (bandeja/menu), `improve-app-icon-alt-monogram.svg` (alternativa, não usar por padrão).
 
 Regras do design que mais se esquecem:
-- `accent` (#C5F03C) é **só preenchimento** com texto `on-accent`; nunca texto solto no tema claro. Para texto/ícone acentuado, use `accent-ink`.
+- `brand-lime` (#C6F432) é **só preenchimento** no tema claro, com texto `on-brand-lime`; nunca texto solto no claro. Para texto/ícone acentuado, use `accent-text`.
 - Única sombra: `shadow-popup`. Única cor de destaque: o limão.
 - Ícones Lucide com stroke 1.75, 16px (18px em tiles).
 
@@ -194,7 +194,7 @@ Detalhes obrigatórios:
 
 ### Fase 0 — Fundação
 - Solução e projetos da seção 4; `Directory.Build.props` com nullable, warnings como erro e analisadores.
-- `Themes/Tokens.Dark.axaml` e `Themes/Tokens.Light.axaml` **gerados a partir de `design/tokens.json`** por um script (`tools/gen-tokens`) que roda no build ou manualmente. Chaves: `surface-100` → `Surface100Brush`, `space-4` → `Space4` (double) e `Space4Thickness`, `radius-md` → `RadiusMd` (CornerRadius), `shadow-popup` → `ShadowPopup` (BoxShadows). Usar `ThemeDictionaries` com `Dark`/`Light`.
+- `Themes/Tokens.Dark.axaml` e `Themes/Tokens.Light.axaml` **gerados a partir de `design/tokens.json`** por um script (`tools/gen-tokens`) que roda no build ou manualmente. Chaves: `surface-hover` → `SurfaceHoverBrush`, `space-4` → `Space4` (double) e `Space4Thickness`, `radius-md` → `RadiusMd` (CornerRadius), `shadow-popup` → `ShadowPopup` (BoxShadows). Usar `ThemeDictionaries` com `Dark`/`Light`.
 - Estilos de texto (`TextBlock.display/title/body/label/caption/code`) conforme `tokens.json`.
 - Fontes Inter e JetBrains Mono embutidas como `AvaloniaResource` (licença OFL incluída em `licenses/`).
 - Ícones Lucide: empacotar os SVGs do pacote npm `lucide-static` (versão fixada) como recurso; um `LucideIcon` control que recebe `Name`, `Size` e herda `Foreground` (renderizar via Avalonia.Svg.Skia trocando `currentColor`, ou converter os paths para `Geometry` com `StrokeThickness=1.75`, `StrokeLineCap/LineJoin=Round`).

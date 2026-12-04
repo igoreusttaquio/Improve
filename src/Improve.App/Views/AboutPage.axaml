@@ -37,7 +37,7 @@
           </StackPanel>
           <TextBlock Classes="body" Text="{Binding UpdateStatus}" IsVisible="{Binding UpdateStatus, Converter={x:Static ObjectConverters.IsNotNull}}" TextWrapping="Wrap" />
           <ProgressBar Minimum="0" Maximum="100" Value="{Binding DownloadProgress}" IsVisible="{Binding IsDownloading}"
-                       Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource BorderSubtleBrush}" />
+                       Foreground="{DynamicResource BrandLimeBrush}" Background="{DynamicResource BorderBrush}" />
           <TextBlock Classes="caption muted" Text="{x:Static res:Strings.UpdateClosesApp}" IsVisible="{Binding IsUpdateAvailable}" TextWrapping="Wrap" />
         </StackPanel>
         <TextBlock Classes="body" Text="{x:Static res:Strings.AboutPrivacy}" TextWrapping="Wrap" />

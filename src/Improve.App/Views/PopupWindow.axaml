@@ -13,7 +13,7 @@
         SizeToContent="WidthAndHeight"
         Background="Transparent"
         TransparencyLevelHint="Transparent"
-        Foreground="{DynamicResource InkBrush}"
+        Foreground="{DynamicResource TextBrush}"
         FontFamily="{DynamicResource FontSans}"
         FontSize="14">
 
@@ -25,7 +25,7 @@
       <StackPanel Width="280" Margin="8" IsVisible="{Binding IsActions}">
         <Border Classes="popup-search">
           <Grid ColumnDefinitions="Auto,*">
-            <c:LucideIcon Icon="search" Foreground="{DynamicResource InkMutedBrush}" VerticalAlignment="Center" />
+            <c:LucideIcon Icon="search" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
             <TextBox Name="SearchBox" Grid.Column="1" Classes="bare" Text="{Binding Search}" PlaceholderText="{x:Static res:Strings.PopupSearch}" />
           </Grid>
         </Border>
@@ -69,14 +69,14 @@
 
       <!-- Processando (modos substituir e copiar) -->
       <StackPanel Orientation="Horizontal" Spacing="10" Margin="14,10" IsVisible="{Binding IsProcessing}">
-        <c:LucideIcon Classes="spin" Icon="loader-circle" Foreground="{DynamicResource AccentInkBrush}" VerticalAlignment="Center" />
+        <c:LucideIcon Classes="spin" Icon="loader-circle" Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center" />
         <TextBlock Classes="label" Text="{x:Static res:Strings.PopupProcessing}" VerticalAlignment="Center" />
         <TextBlock Classes="caption muted" Text="{x:Static res:Strings.PopupEscCancel}" VerticalAlignment="Center" />
       </StackPanel>
 
       <!-- Aviso rápido -->
       <StackPanel Orientation="Horizontal" Spacing="8" Margin="14,10" IsVisible="{Binding IsToast}">
-        <c:LucideIcon Icon="{Binding ToastIcon}" Foreground="{DynamicResource AccentInkBrush}" VerticalAlignment="Center" />
+        <c:LucideIcon Icon="{Binding ToastIcon}" Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center" />
         <TextBlock Classes="label" Text="{Binding ToastText}" VerticalAlignment="Center" />
       </StackPanel>
 
@@ -94,7 +94,7 @@
                     Command="{Binding BackCommand}" ToolTip.Tip="{x:Static res:Strings.BackToExtensions}">
               <c:LucideIcon Icon="arrow-left" />
             </Button>
-            <c:LucideIcon Grid.Column="1" Icon="{Binding Icon}" Foreground="{DynamicResource AccentInkBrush}" VerticalAlignment="Center" />
+            <c:LucideIcon Grid.Column="1" Icon="{Binding Icon}" Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center" />
             <TextBlock Grid.Column="2" Text="{Binding Title}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             <Border Grid.Column="3" Classes="chip" IsVisible="{Binding ProviderName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
               <TextBlock Text="{Binding ProviderName}" />
@@ -135,7 +135,7 @@
         <!-- Refinar -->
         <Border DockPanel.Dock="Bottom" Classes="refine" IsVisible="{Binding !HasError}">
           <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
-            <c:LucideIcon Icon="sparkles" Foreground="{DynamicResource InkMutedBrush}" VerticalAlignment="Center" />
+            <c:LucideIcon Icon="sparkles" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
             <TextBox Name="RefineBox" Grid.Column="1" Classes="bare" Text="{Binding RefineText}" PlaceholderText="{x:Static res:Strings.RefinePlaceholder}"
                      IsEnabled="{Binding CanAct}" />
             <Button Grid.Column="2" Classes="ghost" MinHeight="26" Padding="10,0" Margin="0,3,-8,3" Command="{Binding RefineCommand}"
@@ -165,7 +165,7 @@
         <ScrollViewer Name="BodyScroll" MaxHeight="240" Padding="16" IsVisible="{Binding !ShowsCode}">
           <Panel>
             <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsWaiting}">
-              <c:LucideIcon Classes="spin" Icon="loader-circle" Foreground="{DynamicResource AccentInkBrush}" VerticalAlignment="Center" />
+              <c:LucideIcon Classes="spin" Icon="loader-circle" Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center" />
               <TextBlock Classes="body muted" Text="{x:Static res:Strings.PopupWaiting}" VerticalAlignment="Center" />
             </StackPanel>
             <Panel IsVisible="{Binding !IsWaiting}">

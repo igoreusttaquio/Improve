@@ -8,7 +8,7 @@
              x:DataType="vm:ExtensionEditorViewModel">
   <DockPanel>
     <!-- Rodapé fixo com as ações. -->
-    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="32,12">
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="32,12">
       <Grid ColumnDefinitions="Auto,*,Auto">
         <Button Classes="danger" IsVisible="{Binding !IsNew}" Command="{Binding DeleteCommand}">
           <StackPanel Classes="button-content">
@@ -186,7 +186,7 @@
                 <TextBlock Classes="caption muted" Text="{x:Static res:Strings.TestSample}" Margin="0,0,0,6" />
                 <TextBox Classes="multiline" Text="{Binding Sample}" MinHeight="64" />
               </StackPanel>
-              <Border Background="{DynamicResource Surface100Brush}" CornerRadius="{StaticResource RadiusMd}" Padding="12,10"
+              <Border Background="{DynamicResource BackgroundBrush}" CornerRadius="{StaticResource RadiusMd}" Padding="12,10"
                       IsVisible="{Binding TestOutput, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                 <Panel>
                 <SelectableTextBlock Classes="body" Text="{Binding TestOutput}" TextWrapping="Wrap" IsVisible="{Binding !TreatAsCode}" />

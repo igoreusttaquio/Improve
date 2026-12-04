@@ -74,10 +74,10 @@ public sealed partial class PromptEditor : UserControl
 
     private void ApplyThemeBrushes()
     {
-        _editor.Foreground = Brush("InkBrush");
-        _editor.TextArea.SelectionBrush = Brush("AccentSoftBrush");
+        _editor.Foreground = Brush("TextBrush");
+        _editor.TextArea.SelectionBrush = Brush("SuccessBgBrush");
         _editor.TextArea.SelectionForeground = null;
-        _editor.TextArea.Caret.CaretBrush = Brush("InkBrush");
+        _editor.TextArea.Caret.CaretBrush = Brush("TextBrush");
     }
 
     /// <summary>Colore cada linha com expressões regulares; só cor, peso e estilo, sem mudar o texto.</summary>
@@ -90,25 +90,25 @@ public sealed partial class PromptEditor : UserControl
 
             if (Heading().Match(text) is { Success: true } heading)
             {
-                Apply(start, start + text.Length, owner.Brush("InkBrush"), weight: FontWeight.SemiBold);
-                Apply(start + heading.Groups["mark"].Index, start + heading.Groups["mark"].Index + heading.Groups["mark"].Length, owner.Brush("InkMutedBrush"));
+                Apply(start, start + text.Length, owner.Brush("TextBrush"), weight: FontWeight.SemiBold);
+                Apply(start + heading.Groups["mark"].Index, start + heading.Groups["mark"].Index + heading.Groups["mark"].Length, owner.Brush("TextSecondaryBrush"));
             }
             else if (Quote().IsMatch(text))
             {
-                Apply(start, start + text.Length, owner.Brush("InkMutedBrush"), style: FontStyle.Italic);
+                Apply(start, start + text.Length, owner.Brush("TextSecondaryBrush"), style: FontStyle.Italic);
             }
 
             if (ListMarker().Match(text) is { Success: true } marker)
-                Apply(start + marker.Groups["mark"].Index, start + marker.Groups["mark"].Index + marker.Groups["mark"].Length, owner.Brush("AccentInkBrush"));
+                Apply(start + marker.Groups["mark"].Index, start + marker.Groups["mark"].Index + marker.Groups["mark"].Length, owner.Brush("AccentTextBrush"));
 
             foreach (Match m in Bold().Matches(text))
                 Apply(start + m.Index, start + m.Index + m.Length, null, weight: FontWeight.SemiBold);
             foreach (Match m in Italic().Matches(text))
                 Apply(start + m.Index, start + m.Index + m.Length, null, style: FontStyle.Italic);
             foreach (Match m in InlineCode().Matches(text))
-                Apply(start + m.Index, start + m.Index + m.Length, owner.Brush("InkBrush"), background: owner.Brush("Surface300Brush"));
+                Apply(start + m.Index, start + m.Index + m.Length, owner.Brush("TextBrush"), background: owner.Brush("SurfaceHoverBrush"));
             foreach (Match m in Variable().Matches(text))
-                Apply(start + m.Index, start + m.Index + m.Length, owner.Brush("AccentInkBrush"), background: owner.Brush("AccentSoftBrush"));
+                Apply(start + m.Index, start + m.Index + m.Length, owner.Brush("AccentTextBrush"), background: owner.Brush("SuccessBgBrush"));
         }
 
         private void Apply(int from, int to, IBrush? foreground, IBrush? background = null, FontWeight? weight = null, FontStyle? style = null)

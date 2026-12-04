@@ -1,21 +1,26 @@
 <!-- Gerado por tools/gen-tokens a partir de design/tokens.json. Não edite à mão. -->
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <SolidColorBrush x:Key="Surface100Brush" Color="#F7F7F4" />
-  <SolidColorBrush x:Key="Surface200Brush" Color="#FFFFFF" />
-  <SolidColorBrush x:Key="Surface300Brush" Color="#EEEEE9" />
-  <SolidColorBrush x:Key="SurfaceGlassBrush" Color="#D1FFFFFF" />
-  <SolidColorBrush x:Key="BorderSubtleBrush" Color="#DEDED7" />
-  <SolidColorBrush x:Key="BorderStrongBrush" Color="#8C8C84" />
-  <SolidColorBrush x:Key="InkBrush" Color="#161614" />
-  <SolidColorBrush x:Key="InkMutedBrush" Color="#5C5C55" />
-  <SolidColorBrush x:Key="AccentBrush" Color="#C5F03C" />
-  <SolidColorBrush x:Key="OnAccentBrush" Color="#161614" />
-  <SolidColorBrush x:Key="AccentInkBrush" Color="#4A6B00" />
-  <SolidColorBrush x:Key="AccentSoftBrush" Color="#61C5F03C" />
-  <SolidColorBrush x:Key="FocusRingBrush" Color="#4A6B00" />
-  <SolidColorBrush x:Key="SuccessBrush" Color="#23774A" />
-  <SolidColorBrush x:Key="WarningBrush" Color="#94560A" />
-  <SolidColorBrush x:Key="DangerBrush" Color="#C02E27" />
-  <BoxShadows x:Key="ShadowPopup">0 16 40 0 #29161614, 0 2 6 0 #14161614</BoxShadows>
+  <SolidColorBrush x:Key="BackgroundBrush" Color="#F5F5F0" />
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#EFEEE8" />
+  <SolidColorBrush x:Key="ButtonSecondaryBgBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="ButtonSecondaryBorderBrush" Color="#EFEEE8" />
+  <SolidColorBrush x:Key="SurfaceAltBrush" Color="#1F1D2B" />
+  <SolidColorBrush x:Key="SurfaceAltBorderBrush" Color="#1F1D2B" />
+  <SolidColorBrush x:Key="TextBrush" Color="#16141F" />
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5E5C6B" />
+  <SolidColorBrush x:Key="BorderBrush" Color="#EFEEE8" />
+  <SolidColorBrush x:Key="BorderStrongBrush" Color="#8A8896" />
+  <SolidColorBrush x:Key="BrandInkBrush" Color="#16141F" />
+  <SolidColorBrush x:Key="BrandLimeBrush" Color="#C6F432" />
+  <SolidColorBrush x:Key="OnBrandLimeBrush" Color="#16141F" />
+  <SolidColorBrush x:Key="AccentTextBrush" Color="#4D7C0F" />
+  <SolidColorBrush x:Key="SuccessBgBrush" Color="#EEFBC5" />
+  <SolidColorBrush x:Key="SuccessTextBrush" Color="#3F6212" />
+  <SolidColorBrush x:Key="DangerBrush" Color="#C4271B" />
+  <SolidColorBrush x:Key="DangerBgBrush" Color="#FEE4E2" />
+  <SolidColorBrush x:Key="WarningBrush" Color="#B54708" />
+  <SolidColorBrush x:Key="WarningBgBrush" Color="#FEF0C7" />
+  <BoxShadows x:Key="ShadowPopup">0 16 40 0 #0F16141F, 0 2 6 0 #0F16141F</BoxShadows>
 </ResourceDictionary>

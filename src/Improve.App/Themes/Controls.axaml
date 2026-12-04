@@ -6,9 +6,9 @@
 
   <!-- Botão: secundário por padrão; classes primary, ghost, danger e icon. -->
   <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
-    <Setter Property="Background" Value="{DynamicResource Surface300Brush}" />
-    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
-    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Background" Value="{DynamicResource ButtonSecondaryBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
     <Setter Property="MinHeight" Value="32" />
@@ -23,7 +23,7 @@
       <ControlTemplate>
         <Panel>
           <Border Name="PART_FocusRing" Margin="-4" BorderThickness="2" CornerRadius="{StaticResource RadiusLg}"
-                  BorderBrush="{DynamicResource FocusRingBrush}" IsVisible="False" />
+                  BorderBrush="{DynamicResource BrandLimeBrush}" IsVisible="False" />
           <ContentPresenter Name="PART_ContentPresenter"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -50,15 +50,15 @@
       <Setter Property="IsVisible" Value="True" />
     </Style>
     <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="0.5" />
     </Style>
 
     <Style Selector="^.primary">
-      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
-      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource BrandLimeBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnBrandLimeBrush}" />
     </Style>
     <Style Selector="^.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="BorderBrush" Value="Transparent" />
@@ -69,7 +69,7 @@
       <Setter Property="Background" Value="Transparent" />
     </Style>
     <Style Selector="^.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter, ^.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource Surface300Brush}" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
       <Setter Property="BorderBrush" Value="Transparent" />
     </Style>
     <Style Selector="^.danger">
@@ -92,9 +92,9 @@
       <ControlTemplate>
         <Panel>
           <Border Name="PART_FocusRing" Margin="-4" BorderThickness="2" CornerRadius="{StaticResource RadiusPill}"
-                  BorderBrush="{DynamicResource FocusRingBrush}" IsVisible="False" />
+                  BorderBrush="{DynamicResource BrandLimeBrush}" IsVisible="False" />
           <Border Name="PART_Track" CornerRadius="{StaticResource RadiusPill}"
-                  Background="{DynamicResource Surface300Brush}"
+                  Background="{DynamicResource SurfaceHoverBrush}"
                   BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1">
             <Border.Transitions>
               <Transitions>
@@ -104,7 +104,7 @@
             </Border.Transitions>
           </Border>
           <Ellipse Name="PART_Knob" Width="14" Height="14" Margin="3,0" HorizontalAlignment="Left"
-                   Fill="{DynamicResource InkMutedBrush}" RenderTransform="translateX(0px)">
+                   Fill="{DynamicResource TextSecondaryBrush}" RenderTransform="translateX(0px)">
             <Ellipse.Transitions>
               <Transitions>
                 <TransformOperationsTransition Property="RenderTransform" Duration="{StaticResource MotionFast}" Easing="{StaticResource MotionEase}" />
@@ -116,13 +116,13 @@
       </ControlTemplate>
     </Setter>
     <Style Selector="^:checked /template/ Border#PART_Track">
-      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource BrandLimeBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BrandLimeBrush}" />
     </Style>
     <!-- 34 de largura − 2×3 de margem − 14 do botão = 14 de deslocamento. -->
     <Style Selector="^:checked /template/ Ellipse#PART_Knob">
       <Setter Property="RenderTransform" Value="translateX(14px)" />
-      <Setter Property="Fill" Value="{DynamicResource OnAccentBrush}" />
+      <Setter Property="Fill" Value="{DynamicResource OnBrandLimeBrush}" />
     </Style>
     <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
       <Setter Property="IsVisible" Value="True" />
@@ -131,7 +131,7 @@
 
   <!-- Opção de controle segmentado (RadioButton com Theme="{StaticResource Segment}" dentro de Border.segmented). -->
   <ControlTheme x:Key="Segment" TargetType="RadioButton">
-    <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="FontWeight" Value="Medium" />
@@ -147,7 +147,7 @@
       <ControlTemplate>
         <Panel>
           <Border Name="PART_FocusRing" Margin="-3" BorderThickness="2" CornerRadius="{StaticResource RadiusMd}"
-                  BorderBrush="{DynamicResource FocusRingBrush}" IsVisible="False" />
+                  BorderBrush="{DynamicResource BrandLimeBrush}" IsVisible="False" />
           <ContentPresenter Name="PART_ContentPresenter"
                             Background="{TemplateBinding Background}"
                             CornerRadius="{StaticResource RadiusSm}"
@@ -160,11 +160,11 @@
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover">
-      <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
     </Style>
     <Style Selector="^:checked">
-      <Setter Property="Background" Value="{DynamicResource Surface100Brush}" />
-      <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+      <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
     </Style>
     <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
       <Setter Property="IsVisible" Value="True" />
@@ -174,7 +174,7 @@
   <!-- Item da navegação lateral das configurações. -->
   <ControlTheme x:Key="NavItem" TargetType="ListBoxItem">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
     <Setter Property="Padding" Value="12,0" />
     <Setter Property="MinHeight" Value="34" />
     <Setter Property="Margin" Value="0,0,0,2" />
@@ -197,12 +197,12 @@
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover">
-      <Setter Property="Background" Value="{DynamicResource Surface300Brush}" />
-      <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
     </Style>
     <Style Selector="^:selected">
-      <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
-      <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+      <Setter Property="Background" Value="{DynamicResource SuccessBgBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
     </Style>
   </ControlTheme>
 </ResourceDictionary>
