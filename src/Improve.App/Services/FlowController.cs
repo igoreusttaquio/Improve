@@ -40,6 +40,7 @@ public sealed partial class FlowController : IDisposable
     private CancellationTokenSource? _generation;
     private int _generationId;
     private bool _capturing;
+    private bool _applying;
 
     public FlowController(
         ConfigState config, IHotkeyService hotkeys, ExtensionRunner runner, ICursorService cursor, IWindowActivator activator,
@@ -230,9 +231,11 @@ public sealed partial class FlowController : IDisposable
     private Task<string> GenerateStreamingAsync(RunSession session, string? refine = null)
     {
         var id = _generationId;
+        // Cada pedaço vai para a fila da UI e pode chegar depois do resultado final (que já contém tudo):
+        // terminado o streaming, pedaços atrasados são descartados, senão o texto aparecia repetido.
         void OnChunk(string chunk) => Dispatcher.UIThread.Post(() =>
         {
-            if (id == _generationId)
+            if (id == _generationId && _popup.IsStreaming)
                 _popup.Output += chunk;
         });
         var token = _generation!.Token;
@@ -276,18 +279,29 @@ public sealed partial class FlowController : IDisposable
 
     private async Task ApplyAsync()
     {
+        // Um Aplicar por vez: ↵ segurado (repetição da tecla) ou clique duplo colariam o resultado duas vezes.
+        if (_applying)
+            return;
         if (_session?.Result is null)
         {
             LogApplyWithoutResult();
             return;
         }
-        _popup.WindowChanged = false;
-        var outcome = await _runner.ApplyAsync(_session, HideAsync, CancellationToken.None);
-        LogApply(outcome);
-        if (outcome == ApplyOutcome.WindowChanged)
+        _applying = true;
+        try
         {
-            _popup.WindowChanged = true;
-            Show(activate: true);
+            _popup.WindowChanged = false;
+            var outcome = await _runner.ApplyAsync(_session, HideAsync, CancellationToken.None);
+            LogApply(outcome);
+            if (outcome == ApplyOutcome.WindowChanged)
+            {
+                _popup.WindowChanged = true;
+                Show(activate: true);
+            }
+        }
+        finally
+        {
+            _applying = false;
         }
     }
 
