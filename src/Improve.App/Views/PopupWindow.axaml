@@ -53,7 +53,7 @@
             <TextBlock Classes="caption muted" Text="{x:Static res:Strings.TreatAsCode}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             <ToggleButton Grid.Column="1" Theme="{StaticResource Switch}" IsChecked="{Binding FreePromptAsCode}" />
           </Grid>
-          <ComboBox Name="FreePromptLanguageBox" HorizontalAlignment="Stretch" IsVisible="{Binding FreePromptAsCode}" MaxDropDownHeight="240"
+          <ComboBox Name="FreePromptLanguageBox" HorizontalAlignment="Stretch" Cursor="Hand" IsVisible="{Binding FreePromptAsCode}" MaxDropDownHeight="240"
                     ItemsSource="{x:Static vm:PopupViewModel.CodeLanguageOptions}" SelectedItem="{Binding FreePromptLanguage}">
             <ComboBox.ItemTemplate>
               <DataTemplate x:DataType="vm:CodeLanguageOption">

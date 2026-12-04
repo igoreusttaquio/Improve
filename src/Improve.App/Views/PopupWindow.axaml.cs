@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Improve.App.Controls;
 using Improve.App.ViewModels;
 
@@ -234,6 +235,10 @@ public partial class PopupWindow : Window
     private void OnCardPressed(object? sender, PointerPressedEventArgs e)
     {
         if (e.Handled || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+            return;
+        // O ComboBox abre a lista ao soltar o botão e não marca o clique como tratado: sem isto, o arrasto
+        // capturava o mouse e a lista de linguagens nunca abria.
+        if ((e.Source as Visual)?.FindAncestorOfType<ComboBox>(includeSelf: true) is not null)
             return;
         _movedByUser = true;
         BeginMoveDrag(e);
