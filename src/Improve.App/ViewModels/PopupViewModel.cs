@@ -71,6 +71,16 @@ public sealed partial class PopupViewModel : ObservableObject
 
     partial void OnSearchChanged(string value) => Filter();
 
+    // Opções do prompt livre: resultado como código e a linguagem do realce. Ficam só em memória,
+    // valendo para os próximos pedidos avulsos até o app fechar.
+    [ObservableProperty] private bool _freePromptAsCode;
+    [ObservableProperty] private CodeLanguageOption _freePromptLanguage = CodeLanguageOption.All[0];
+
+    public static IReadOnlyList<CodeLanguageOption> CodeLanguageOptions => CodeLanguageOption.All;
+
+    /// <summary>As opções aparecem junto com a linha do prompt livre, ou seja, com algo digitado na busca.</summary>
+    public bool ShowsFreePromptOptions => Search.Trim().Length > 0;
+
     // SuggestionPanel.
     [ObservableProperty] private string _title = "";
     [ObservableProperty] private string _icon = "wand-sparkles";
@@ -212,8 +222,12 @@ public sealed partial class PopupViewModel : ObservableObject
     [RelayCommand]
     private void Run(PopupItem? item)
     {
-        if ((item ?? Selected) is { } chosen)
-            _ = Actions.Run(chosen.Extension);
+        if ((item ?? Selected) is not { } chosen)
+            return;
+        var extension = chosen.IsFreePrompt
+            ? chosen.Extension with { TreatAsCode = FreePromptAsCode, CodeLanguage = FreePromptAsCode ? FreePromptLanguage.Id : null }
+            : chosen.Extension;
+        _ = Actions.Run(extension);
     }
 
     [RelayCommand]
@@ -247,6 +261,7 @@ public sealed partial class PopupViewModel : ObservableObject
             Select(Items[0]);
         OnPropertyChanged(nameof(HasItems));
         OnPropertyChanged(nameof(ShowsEmptyState));
+        OnPropertyChanged(nameof(ShowsFreePromptOptions));
     }
 
     // Prompt avulso: sempre sugere (nada é colado sem o usuário ver o resultado).

@@ -47,6 +47,22 @@
           </ItemsControl.ItemTemplate>
         </ItemsControl>
 
+        <!-- Opções do prompt livre: tratar o resultado como código e escolher a linguagem. -->
+        <StackPanel Margin="12,6,12,4" Spacing="8" IsVisible="{Binding ShowsFreePromptOptions}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBlock Classes="caption muted" Text="{x:Static res:Strings.TreatAsCode}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <ToggleButton Grid.Column="1" Theme="{StaticResource Switch}" IsChecked="{Binding FreePromptAsCode}" />
+          </Grid>
+          <ComboBox Name="FreePromptLanguageBox" HorizontalAlignment="Stretch" IsVisible="{Binding FreePromptAsCode}" MaxDropDownHeight="240"
+                    ItemsSource="{x:Static vm:PopupViewModel.CodeLanguageOptions}" SelectedItem="{Binding FreePromptLanguage}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:CodeLanguageOption">
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+
         <!-- Estado vazio: nenhuma extensão ativa. -->
         <StackPanel Margin="12,12,12,8" Spacing="10" IsVisible="{Binding ShowsEmptyState}">
           <TextBlock Classes="body muted" Text="{x:Static res:Strings.ExtensionsEmpty}" />

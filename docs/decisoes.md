@@ -143,3 +143,9 @@ Decisões tomadas durante a implementação que o `PLANO.md` não cobria ou que 
 ## Ícone "Seleção nítida"
 
 - **Ícone novo** fornecido pelo usuário: realce limão, uma linha de texto e alças de seleção grossas o bastante para 16 px. O pacote original está em `design/icons/pacote/`; os SVGs foram para `design/icons/` (inclusive `improve-app-icon-small.svg` e `improve-glyph-template.svg`) e `tools/gen-icons` gera de novo os PNG, o `.ico`, o `.icns` e os glifos da bandeja; até 32 px ele usa a versão small. A landing page usa a versão small como favicon. O macOS continua usando o glifo `mono` como template image (o sistema só usa o canal alfa).
+
+## Prompt livre como código e texto repetido
+
+- **Prompt livre como código:** com algo digitado na busca do popup, abaixo da lista aparece "Tratar resultado como código" (o mesmo interruptor do editor de extensão; um `CheckBox` ficaria com o azul do Fluent) e, ligado, a lista de linguagens (padrão "Automática (pela seleção)"). Vale para a linha "Pedir à IA" e fica só em memória até o app fechar. Com o foco na lista de linguagens, as setas e o ↵ com ela aberta são dela.
+- **Resultado repetido no painel:** cada pedaço do streaming é postado na fila da UI, e o resultado final (que já contém tudo) podia ser gravado antes de pedaços ainda na fila, que eram somados ao fim. Agora pedaços que chegam depois do fim do streaming são descartados.
+- **Um Aplicar por vez:** enquanto um Aplicar está em andamento, outro (↵ segurado, clique duplo) é ignorado, para não colar o resultado duas vezes.

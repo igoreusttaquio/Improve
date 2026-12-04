@@ -190,13 +190,15 @@ public partial class PopupWindow : Window
 
         if (vm.IsActions)
         {
+            // Com o foco na lista de linguagens do prompt livre, as setas (e o ↵ com ela aberta) são dela.
+            var inLanguageBox = FreePromptLanguageBox.IsKeyboardFocusWithin;
             switch (e.Key)
             {
-                case Key.Up or Key.Down:
+                case Key.Up or Key.Down when !inLanguageBox:
                     vm.MoveSelection(e.Key == Key.Up ? -1 : 1);
                     e.Handled = true;
                     break;
-                case Key.Enter:
+                case Key.Enter when !(inLanguageBox && FreePromptLanguageBox.IsDropDownOpen):
                     vm.RunCommand.Execute(null);
                     e.Handled = true;
                     break;
